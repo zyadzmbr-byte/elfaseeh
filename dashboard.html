@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>لوحة التحكم - الفصيح في القدرات اللفظية</title>
+    <link rel="stylesheet" href="style.css?v=12">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- Mobile Drawer Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation Drawer -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="logo">
+                    <img src="logo.jpg" alt="Logo">
+                    <div class="logo-text">
+                        <span class="ar">الفصيح في القدرات اللفظية</span>
+                    </div>
+                </a>
+                <button type="button" class="btn-secondary d-md-none" style="padding: 6px 12px;" onclick="toggleSidebar()" title="إغلاق القائمة">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Profile Widget -->
+            <div class="user-profile-widget">
+                <div class="user-avatar-wrap">
+                    <input type="file" id="profile-upload" accept="image/*" style="display:none;" onchange="updateProfileImg(this)">
+                    <img id="sidebar-profile-img" src="logo.jpg" alt="Student Profile" onclick="document.getElementById('profile-upload').click()" title="انقر لتغيير صورتك">
+                    <div class="camera-badge" onclick="document.getElementById('profile-upload').click()" title="تغيير الصورة">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                </div>
+                <h4 id="dash-name" style="font-size:18px; margin-bottom: 4px;">طالب متميز</h4>
+                <p id="dash-grade" style="color:var(--primary); font-weight:700; font-size:14px;">كود الطالب: ....</p>
+            </div>
+
+            <!-- Navigation Links -->
+            <ul class="sidebar-menu">
+                <li class="active">
+                    <a href="#" onclick="showDashTab('dash-home', this)">
+                        <i class="fas fa-home"></i> <span>الرئيسية</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showDashTab('dash-my-courses', this)">
+                        <i class="fas fa-layer-group"></i> <span>محاضراتي وكورساتي</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showDashTab('dash-required', this)">
+                        <i class="fas fa-tasks"></i> <span>الواجبات والاختبارات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="registerAttendance()">
+                        <i class="fas fa-user-check" style="color: #10b981;"></i> <span style="color:#10b981; font-weight:800;">تسجيل حضور اليوم</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showDashTab('dash-results', this)">
+                        <i class="fas fa-poll"></i> <span>نتائج الامتحانات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showDashTab('dash-files', this)">
+                        <i class="fas fa-file-pdf"></i> <span>المذكرات والملفات</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showDashTab('dash-links', this)">
+                        <i class="fas fa-video"></i> <span>روابط البث المباشر</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showDashTab('dash-messages', this)">
+                        <i class="fas fa-comments"></i> <span>محادثة المعلم</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="showDashTab('dash-monthly-reports', this)">
+                        <i class="fas fa-chart-line"></i> <span>التقرير الشهري</span>
+                    </a>
+                </li>
+                <li style="margin-top: 15px; border-top: 1px solid var(--border-color); padding-top: 10px;">
+                    <a href="#" onclick="logout()" style="color: #ef4444;">
+                        <i class="fas fa-sign-out-alt" style="color: #ef4444;"></i> <span>تسجيل الخروج</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- Top Bar -->
+            <div class="dash-topbar">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <button type="button" class="btn-secondary" onclick="toggleSidebar()" style="padding: 10px 14px; font-size: 18px;" title="القائمة الجانبية">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <div class="dash-welcome">
+                        <h2 id="top-welcome-text">أهلاً بك في الفصيح في القدرات اللفظية 👋</h2>
+                        <p>استمر في المذاكرة والتفوق - طريقك نحو الدرجة النهائية</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <button type="button" class="btn-primary" onclick="registerAttendance()" style="padding: 9px 18px; font-size: 14px;">
+                        <i class="fas fa-check"></i> <span class="d-none d-sm-inline">تسجيل الحضور</span>
+                    </button>
+                    <button type="button" class="btn-secondary" onclick="logout()" title="تسجيل الخروج" style="padding: 9px 14px; color: #ef4444;">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tab 1: Dashboard Home -->
+            <section id="dash-home" class="dash-tab-section">
+                <!-- Quick Stats -->
+                <div class="dash-quick-stats">
+                    <div class="dash-stat-box">
+                        <div class="dash-stat-icon" style="background: #e0f2fe; color: #0284c7;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h4 id="stat-courses-count" style="font-size: 22px; font-weight: 900;">0</h4>
+                            <p style="font-size: 13px; color: var(--text-muted); font-weight: 700;">محاضرة ومذكرة متاحة</p>
+                        </div>
+                    </div>
+
+                    <div class="dash-stat-box">
+                        <div class="dash-stat-icon" style="background: #dcfce7; color: #16a34a;">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div>
+                            <h4 id="stat-attendance-status" style="font-size: 18px; font-weight: 900; color: #16a34a;">لم يسجل</h4>
+                            <p style="font-size: 13px; color: var(--text-muted); font-weight: 700;">حضور اليوم</p>
+                        </div>
+                    </div>
+
+                    <div class="dash-stat-box">
+                        <div class="dash-stat-icon" style="background: #fef3c7; color: #d97706;">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <h4 style="font-size: 22px; font-weight: 900;">ممتاز</h4>
+                            <p style="font-size: 13px; color: var(--text-muted); font-weight: 700;">التقييم العام</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Latest Courses Section -->
+                <div style="background: #fff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 25px;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="font-size: 19px; font-weight: 800;">
+                            <i class="fas fa-play-circle" style="color: var(--primary);"></i> أحدث المحاضرات والشروحات
+                        </h3>
+                        <a href="#" onclick="showDashTab('dash-my-courses')" style="color: var(--primary); font-size: 14px; font-weight: 700;">
+                            عرض الكل <i class="fas fa-arrow-left"></i>
+                        </a>
+                    </div>
+                    <div id="courses-grid" class="dash-cards-grid">
+                        <!-- Populated by script.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 2: My Courses & Lessons -->
+            <section id="dash-my-courses" class="dash-tab-section" style="display: none;">
+                <div style="background: #fff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); margin-bottom: 25px;">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 15px;">
+                        <i class="fas fa-book-reader" style="color: var(--primary);"></i> المحاضرات والدروس
+                    </h3>
+                    <div id="all-courses-grid" class="dash-cards-grid">
+                        <!-- Courses injected here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 3: Required Tasks & Homework -->
+            <section id="dash-required" class="dash-tab-section" style="display: none;">
+                <div style="background: #fff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">
+                        <i class="fas fa-clipboard-check" style="color: var(--primary);"></i> الواجبات والاختبارات المطلوبة
+                    </h3>
+                    <div id="required-tasks-list">
+                        <p class="text-muted" style="text-align:center; padding: 30px;">جاري تحميل المهام والواجبات...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 4: Results & Grades -->
+            <section id="dash-results" class="dash-tab-section" style="display: none;">
+                <div style="background: #fff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">
+                        <i class="fas fa-chart-bar" style="color: var(--primary);"></i> نتائج الاختبارات والتقييمات
+                    </h3>
+                    <div class="table-responsive">
+                        <table id="table-student-results">
+                            <thead>
+                                <tr>
+                                    <th>عنوان الامتحان</th>
+                                    <th>تاريخ التسليم</th>
+                                    <th>الدرجة</th>
+                                    <th>التقييم وملاحظات المعلم</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" style="text-align: center; color: var(--text-muted);">لا توجد نتائج مسجلة حتى الآن</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 5: Live Links -->
+            <section id="dash-links" class="dash-tab-section" style="display: none;">
+                <div style="background: #fff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">
+                        <i class="fas fa-broadcast-tower" style="color: #ef4444;"></i> روابط الحصص المباشرة (Zoom / Teams)
+                    </h3>
+                    <div id="student-links-list">
+                        <p class="text-muted" style="text-align:center; padding: 30px;">لا توجد حصص مباشرة مجدولة حالياً.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 6: Files & PDFs -->
+            <section id="dash-files" class="dash-tab-section" style="display: none;">
+                <div style="background: #fff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">
+                        <i class="fas fa-file-pdf" style="color: #e11d48;"></i> المذكرات وأوراق العمل للتحميل
+                    </h3>
+                    <div id="student-files-list">
+                        <!-- Populated by script.js -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 7: Messages & Support -->
+            <section id="dash-messages" class="dash-tab-section" style="display: none;">
+                <div style="background: #fff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); max-width: 700px; margin: 0 auto;">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 15px;">
+                        <i class="fas fa-envelope-open-text" style="color: var(--primary);"></i> إرسال رسالة أو سؤال للأستاذ
+                    </h3>
+                    <p class="text-muted" style="font-size: 14px; margin-bottom: 20px;">
+                        اكتب سؤالك أو استفسارك وسيصل مباشرة إلى إدارة الفصيح في القدرات اللفظية للرد عليك.
+                    </p>
+                    <form onsubmit="window.sendStudentMessage(event)">
+                        <div class="form-group">
+                            <label for="student-msg-text">رسالتك</label>
+                            <textarea id="student-msg-text" rows="4" required placeholder="اكتب سؤالك أو ملاحظتك هنا بالتفصيل..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-100">
+                            <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                        </button>
+                    </form>
+
+                    <div style="margin-top: 30px; text-align: center; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                        <p style="font-weight: 700; margin-bottom: 12px;">أو تواصل فورياً عبر القنوات الرسمية:</p>
+                        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+                            <a href="https://wa.me/966562594793" target="_blank" class="btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i> واتساب: 0562594793
+                            </a>
+                            <a href="tel:0562594793" class="btn-primary">
+                                <i class="fas fa-phone-alt"></i> اتصال: 0562594793
+                            </a>
+                            <a href="mailto:Moelsayed1611@gmail.com" class="btn-secondary">
+                                <i class="fas fa-envelope"></i> Moelsayed1611@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tab 8: Monthly Reports -->
+            <section id="dash-monthly-reports" class="dash-tab-section" style="display: none;">
+                <div style="background: #fff; padding: 25px; border-radius: var(--radius-lg); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm);">
+                    <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">
+                        <i class="fas fa-file-invoice" style="color: var(--primary);"></i> تقارير الأداء الشهرية
+                    </h3>
+                    <div id="monthly-reports-list">
+                        <p class="text-muted" style="text-align: center; padding: 30px;">سيتم تحديث التقرير الشهري بنهاية الشهر الحالي مع استمرار حضورك وحل الواجبات.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Mobile Bottom App Bar -->
+    <nav class="mobile-bottom-nav">
+        <ul>
+            <li>
+                <a href="#" onclick="showDashTab('dash-home'); return false;" class="active">
+                    <i class="fas fa-home"></i>
+                    <span>الرئيسية</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showDashTab('dash-my-courses'); return false;">
+                    <i class="fas fa-play-circle"></i>
+                    <span>محاضراتي</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showDashTab('dash-required'); return false;">
+                    <i class="fas fa-tasks"></i>
+                    <span>واجباتي</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="registerAttendance(); return false;">
+                    <i class="fas fa-check-circle" style="color: #10b981;"></i>
+                    <span style="color: #10b981;">حضور</span>
+                </a>
+            </li>
+            <li>
+                <a href="#" onclick="showDashTab('dash-messages'); return false;">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>تواصل</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Video Modal Player -->
+    <div id="video-modal" class="modal">
+        <div class="modal-content" style="max-width: 800px; padding: 20px;">
+            <button type="button" class="modal-close-btn" onclick="closeVideoModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3 id="video-modal-title" style="margin-bottom: 15px; font-size: 18px; font-weight: 800; text-align: right;"></h3>
+            <div id="video-player-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; background: #000;">
+                <!-- Iframe or Video tag injected -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="firebase-data.js"></script>
+    <script src="script.js?v=12"></script>
+</body>
+
+</html>

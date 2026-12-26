@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>تسجيل الدخول - الفصيح في القدرات اللفظية</title>
+    <link rel="stylesheet" href="style.css?v=12">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+            background: linear-gradient(135deg, #ebfcfa 0%, #f0f9ff 50%, #e0f2fe 100%);
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .login-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 35px 25px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(2, 132, 199, 0.08), 0 5px 15px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            text-align: center;
+            box-sizing: border-box;
+            margin: auto;
+        }
+
+        @media (max-width: 480px) {
+            .login-card {
+                padding: 25px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="login-page">
+
+    <div class="login-card">
+        <div class="login-header" style="margin-bottom: 25px;">
+            <a href="index.html" style="display: inline-block; margin-bottom: 12px;">
+                <img src="logo.jpg" alt="شعار الفصيح في القدرات اللفظية" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); box-shadow: 0 6px 16px var(--primary-glow);">
+            </a>
+            <h2 style="font-size: 22px; font-weight: 900; color: var(--text-main); margin-bottom: 4px;">الفصيح في القدرات اللفظية</h2>
+            <p style="font-size: 14px; color: var(--text-muted);">منصة متخصصة في تأسيس وتدريب القدرات اللفظية</p>
+        </div>
+
+        <form class="login-form" onsubmit="handleLogin(event)">
+            <div class="form-group" style="text-align: right; margin-bottom: 20px;">
+                <label for="code-input" style="display:block; margin-bottom: 8px; font-weight: 800; font-size: 14px;">كود الاشتراك</label>
+                <div class="input-icon-wrapper" style="position: relative;">
+                    <i class="fas fa-key" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 16px;"></i>
+                    <input type="text" id="code-input" placeholder="أدخل كود الاشتراك المسلّم لك من المعلم" autocomplete="off" required style="width: 100%; padding: 13px 40px 13px 15px; border: 1.5px solid var(--border-color); border-radius: 12px; font-size: 15px; box-sizing: border-box; background: #f8fafc;">
+                </div>
+                <p style="font-size: 12px; color: var(--text-muted); margin-top: 7px; display: flex; align-items: center; gap: 6px;">
+                    <i class="fas fa-shield-alt" style="color: var(--primary);"></i> الدخول مقتصر فقط على الأكواد المعتمدة من المعلم.
+                </p>
+            </div>
+
+            <button type="submit" class="btn-primary w-100" style="padding: 14px; font-size: 16px; width: 100%;">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول بكود الاشتراك
+            </button>
+        </form>
+
+        <div class="login-footer" style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 12px;">ليس لديك كود اشتراك أو ترغب في الاشتراك؟</p>
+            <button type="button" class="btn-whatsapp w-100" style="width: 100%; padding: 12px;" onclick="requestCode()">
+                <i class="fab fa-whatsapp" style="font-size: 18px;"></i> طلب كود اشتراك عبر واتساب (0562594793)
+            </button>
+            <div style="margin-top: 12px; font-size: 13px; color: var(--text-muted); display: flex; flex-direction: column; gap: 6px;">
+                <a href="tel:0562594793" style="color: var(--primary-dark); font-weight: 700;"><i class="fas fa-phone-alt"></i> 0562594793</a>
+                <a href="mailto:Moelsayed1611@gmail.com" style="color: var(--primary-dark); font-weight: 700;"><i class="fas fa-envelope"></i> Moelsayed1611@gmail.com</a>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px; font-size: 13px; font-weight: 700;">
+                <a href="index.html" style="color: var(--text-muted);">
+                    <i class="fas fa-arrow-right"></i> الرئيسية
+                </a>
+                <a href="#" onclick="promptAdmin(event)" style="color: var(--primary);">
+                    <i class="fas fa-user-shield"></i> لوحة الإدارة
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal (Only for valid unused admin-generated codes) -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <button type="button" class="modal-close-btn" onclick="closeRegisterModal()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <h3 style="text-align:center; color:var(--primary); font-size: 22px; margin-bottom: 8px;">
+                <i class="fas fa-id-card"></i> تفعيل الاشتراك واستكمال البيانات
+            </h3>
+            <p style="text-align:center; font-size: 14px; color: var(--text-muted); margin-bottom: 15px;">
+                تم التحقق من صحة الكود! يرجى إدخال بياناتك لربط الكود وتفعيل حسابك.
+            </p>
+
+            <div style="background: #f0fdf4; border: 1.5px solid #86efac; border-radius: 12px; padding: 10px 15px; margin-bottom: 18px; text-align: center; color: #166534; font-weight: 800; font-size: 14px;">
+                <i class="fas fa-check-circle" style="color: #16a34a;"></i> كود الاشتراك المعتمد: <span id="modal-active-code" style="letter-spacing: 2px; font-weight: 900; font-size: 17px; color: #15803d; font-family: monospace;"></span>
+            </div>
+
+            <form onsubmit="window.finishRegister(event)">
+                <div class="form-group">
+                    <label for="reg-name">الاسم الرباعي للطالب</label>
+                    <input type="text" id="reg-name" required placeholder="مثال: أحمد محمد علي حسن">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-phone">رقم الهاتف (أو واتساب)</label>
+                    <input type="tel" id="reg-phone" required placeholder="مثال: 0562594793">
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-stage">المرحلة الدراسية</label>
+                    <select id="reg-stage" required onchange="if(window.updateGrades) window.updateGrades(null, 'reg-stage', 'reg-grade')">
+                        <option value="">اختر المرحلة الدراسية</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reg-grade">الصف الدراسي</label>
+                    <select id="reg-grade" required>
+                        <option value="">اختر المرحلة أولاً</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary w-100" style="padding: 13px; font-size: 16px; margin-top: 10px;">
+                    <i class="fas fa-check-circle"></i> تفعيل الحساب وبدء المذاكرة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script>
+        function promptAdmin(e) {
+            if (e) e.preventDefault();
+            if (window.promptAdmin) {
+                window.promptAdmin();
+            } else {
+                let pass = prompt("بوابة الفصيح في القدرات اللفظية للإدارة - الرقم السري:");
+                if (pass === "135700") {
+                    sessionStorage.setItem('isAdmin', 'yes');
+                    sessionStorage.setItem('adminType', 'full');
+                    window.location.href = "admin.html";
+                } else if (pass === "246800") {
+                    sessionStorage.setItem('isAdmin', 'yes');
+                    sessionStorage.setItem('adminType', 'restricted');
+                    window.location.href = "admin.html";
+                } else if (pass !== null) {
+                    alert("الرقم السري غير صحيح!");
+                }
+            }
+        }
+    </script>
+    <script type="module" src="firebase-init.js"></script>
+    <script type="module" src="firebase-data.js"></script>
+    <script src="script.js?v=12"></script>
+</body>
+
+</html>
